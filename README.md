@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/status-developing-2ea44f" alt="Status: Developing" />
     <img src="https://img.shields.io/badge/ภาษาไทย-รองรับ-FF6F00" alt="Thai supported" />
     <img src="https://img.shields.io/badge/version-0.1.5--dev-blue" alt="Version 0.1.5-dev" />
-    <img src="https://img.shields.io/badge/license-Apache_2.0_%7C_MIT-lightgrey" alt="License" />
+    <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License" />
   </p>
 </div>
 
@@ -100,8 +100,11 @@ cargo test --manifest-path src-tauri/Cargo.toml
 
 ## License
 
-ดูรายละเอียดที่ [licenses/](./licenses/)
+**อนุญาตให้นำโค้ดของ KOTONE 2.0 ไปใช้ แก้ไข ดัดแปลง และแจกจ่ายต่อได้** ภายใต้ [MIT License](./LICENSE) โดยต้องคงข้อความลิขสิทธิ์และสัญญาอนุญาตเดิมไว้
 
-- **KOTONE 2.0**: [INSTALLER_LICENSE.txt](./licenses/INSTALLER_LICENSE.txt)
+ส่วนประกอบของผู้อื่นใช้สัญญาอนุญาตของตัวเอง ดูรายละเอียดที่ [licenses/](./licenses/)
+
+- **KOTONE 2.0**: [MIT](./LICENSE)
+- **ประกาศในตัวติดตั้ง**: [INSTALLER_LICENSE.txt](./licenses/INSTALLER_LICENSE.txt)
 - **Gemma 4 Model**: [Apache 2.0](./licenses/gemma-4/LICENSE-APACHE-2.0.txt)
 - **llama.cpp**: [MIT](./licenses/llama-cpp/LICENSE-MIT.txt)
