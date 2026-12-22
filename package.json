@@ -1,0 +1,13 @@
+{
+  "name": "tauri-app",
+  "private": true,
+  "version": "0.1.5",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "test:ui": "node tests/ui-harness/run-all.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

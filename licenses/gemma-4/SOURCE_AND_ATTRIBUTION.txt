@@ -1,0 +1,52 @@
+Source and Attribution — Gemma 4 E4B and E2B GGUF (Q4_K_M)
+==========================================================
+
+Default model: Gemma 4 E4B
+  Original model:
+    Name: google/gemma-4-E4B-it
+    Type: Instruction-tuned text model
+    License: Apache License 2.0
+    Source: https://huggingface.co/google/gemma-4-E4B-it
+  Quantized model:
+    Repository: unsloth/gemma-4-E4B-it-GGUF
+    Revision: e94c24b011f4856384db27f286b4f5a5414c861b
+    Quantization: Q4_K_M
+    License: Apache License 2.0 (same as original)
+    Source: https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF
+  Selected file:
+    Filename: gemma-4-E4B-it-Q4_K_M.gguf
+    Format: GGUF
+    Size: 4,977,169,568 bytes
+    SHA-256: 519b9793ed6ce0ff530f1b7c96e848e08e49e7af4d57bb97f76215963a54146d
+
+Optional model: Gemma 4 E2B
+  Original model:
+    Name: google/gemma-4-E2B-it
+    Type: Instruction-tuned text model
+    License: Apache License 2.0
+    Source: https://huggingface.co/google/gemma-4-E2B-it
+  Quantized model:
+    Repository: unsloth/gemma-4-E2B-it-GGUF
+    Revision: ecc8b33b2c50598815e4b0f7cea6088e3ae7adb8
+    Quantization: Q4_K_M
+    License: Apache License 2.0 (same as original)
+    Source: https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
+  Selected file:
+    Filename: gemma-4-E2B-it-Q4_K_M.gguf
+    Format: GGUF
+    Size: 3,106,736,256 bytes
+    SHA-256: 9378bc471710229ef165709b62e34bfb62231420ddaf6d729e727305b5b8672d
+
+Usage in Kotone VNTranslator:
+  - The model files are used as-is without modification by this project.
+  - The selected model is downloaded by the application from the pinned revision
+    above and verified against the listed SHA-256 before use.
+  - The model performs text translation from supported source languages into Thai.
+  - The model is loaded through llama.cpp (llama-server.exe).
+
+Attribution notices:
+  - Gemma 4 is developed by Google DeepMind.
+  - GGUF quantization provided by Unsloth AI (https://unsloth.ai).
+  - Kotone VNTranslator is an independent project and is not affiliated with,
+    endorsed by, or sponsored by Google, Google DeepMind, or Unsloth AI.
+  - Google, Gemma, and related marks are trademarks of Google LLC.

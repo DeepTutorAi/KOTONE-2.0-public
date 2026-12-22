@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "character": "kotone",
+  "app_icon": "icons/app/kotone_app.ico",
+  "artwork": {
+    "app": "kotone_app.png",
+    "dashboard": "kotone_dashboard_portrait.png",
+    "empty_no_game": "kotone_empty_no_game.png",
+    "model_installing": "kotone_model_installing.png",
+    "setup_welcome": "kotone_setup_welcome_1920x1080.png",
+    "setup_background": "kotone_local_ai_setup_background.png",
+    "splash": "kotone_splash_1920x1080.png",
+    "status_error": "kotone_status_error.png",
+    "status_idle": "kotone_status_idle.png",
+    "status_scanning": "kotone_status_scanning.png",
+    "status_success": "kotone_status_success.png",
+    "status_translating": "kotone_status_translating.png"
+  },
+  "icon_sizes": {
+    "ico": "icons/app/kotone_app.ico",
+    "png_16": "icons/app/kotone_app_16.png",
+    "png_24": "icons/app/kotone_app_24.png",
+    "png_32": "icons/app/kotone_app_32.png",
+    "png_48": "icons/app/kotone_app_48.png",
+    "png_64": "icons/app/kotone_app_64.png",
+    "png_128": "icons/app/kotone_app_128.png",
+    "png_256": "icons/app/kotone_app_256.png"
+  }
+}

@@ -1,0 +1,37 @@
+Kotone VNTranslator — Installer License Notice
+================================================
+
+Kotone VNTranslator Copyright (c) 2026
+
+This software is provided "as-is", without warranty of any kind.
+
+By installing Kotone VNTranslator, you agree to the terms of the following
+third-party licenses for bundled components:
+
+1. Gemma 4 E2B Model
+   License: Apache License 2.0
+   See: licenses/gemma-4/LICENSE-APACHE-2.0.txt
+
+2. llama.cpp Runtime
+   License: MIT License
+   See: licenses/llama-cpp/LICENSE-MIT.txt
+
+3. SQLite (via rusqlite)
+   Public Domain
+   See: https://www.sqlite.org/copyright.html
+
+4. Tauri Framework
+   Apache License 2.0 / MIT
+   See: https://github.com/tauri-apps/tauri
+
+5. WebView2 Runtime
+   Microsoft Software License Terms
+   Installed automatically if needed
+
+Full third-party license texts are available in the installed application
+directory under the "licenses" folder, and accessible from within the
+application via Settings > Third-Party Licenses.
+
+Google, Gemma, and related marks are trademarks of Google LLC.
+Kotone is an independent project and is not affiliated with or endorsed by
+Google, Google DeepMind, Unsloth AI, or the llama.cpp project.

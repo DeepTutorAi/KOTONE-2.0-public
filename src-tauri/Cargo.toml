@@ -1,0 +1,52 @@
+[package]
+name = "tauri-app"
+version = "0.1.5"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "tauri_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol", "protocol-asset", "tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.138"
+tokio = { version = "1.52.3", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.13.4", features = ["json", "stream"] }
+rand = "0.8"
+rusqlite = { version = "0.40.0", features = ["bundled"] }
+sha2 = "0.10"
+zip = "2"
+# Both are part of the build already, through zip and tauri.
+base64 = "0.22"
+flate2 = "1"
+futures-util = "0.3"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dxgi",
+    "Win32_System_JobObjects",
+    "Win32_System_Power",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_WindowsAndMessaging"
+] }
+
+[dev-dependencies]
+mockito = "1.7.2"
+

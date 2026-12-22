@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="assets/ui/kotone-app.webp" type="image/webp" />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kotone</title>
+    <script type="module" src="/setup.js" defer></script>
+  </head>
+  <body class="setup-window-body">
+    <main class="setup-main" aria-labelledby="setup-title">
+      <div class="setup-content">
+        <header class="setup-header">
+          <h1 id="setup-title" class="setup-title" data-i18n="aiSetup.title">ตั้งค่า AI ในเครื่อง</h1>
+          <p class="setup-intro" data-i18n="aiSetup.intro">Kotone แปลเกมด้วย AI ที่ทำงานบนคอมพิวเตอร์เครื่องนี้ หน้าต่างนี้ดาวน์โหลดและเตรียม AI ให้พร้อมใช้</p>
+        </header>
+
+        <div id="setup-companion" class="setup-companion"></div>
+
+        <section class="setup-card" aria-labelledby="setup-model-heading">
+          <h2 id="setup-model-heading" class="setup-card-title" data-i18n="aiSetup.model.heading">AI ที่จะติดตั้ง</h2>
+          <p id="setup-model-name" class="setup-model-name" data-i18n="aiSetup.model.loading">กำลังอ่านข้อมูล AI...</p>
+          <p id="setup-model-size" class="setup-model-size hidden"></p>
+          <p id="setup-model-plan" class="setup-note hidden"></p>
+          <details id="setup-technical-details" class="setup-technical-details hidden" data-developer-only>
+            <summary data-i18n="aiSetup.tech.title">รายละเอียดทางเทคนิค</summary>
+            <dl class="setup-tech-list">
+              <div>
+                <dt data-i18n="aiSetup.tech.loadedModel">โมเดลที่ตัวรัน AI โหลดอยู่</dt>
+                <dd id="setup-current-model">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="aiSetup.tech.installTarget">โฟลเดอร์ติดตั้ง</dt>
+                <dd id="setup-install-target">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="aiSetup.tech.runtimeExecutable">ไฟล์ตัวรัน AI</dt>
+                <dd id="setup-runtime-executable-path">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="aiSetup.tech.modelFile">ไฟล์โมเดล</dt>
+                <dd id="setup-model-file-path">—</dd>
+              </div>
+            </dl>
+          </details>
+        </section>
+
+        <section class="setup-card" aria-labelledby="setup-progress-heading">
+          <h2 id="setup-progress-heading" class="setup-card-title" tabindex="-1" data-i18n="aiSetup.progress.heading">ความคืบหน้า</h2>
+          <p id="setup-stage" class="setup-stage" data-tone="muted" aria-live="polite" data-i18n="aiSetup.stage.ready">พร้อมติดตั้ง</p>
+          <div class="setup-progress-row">
+            <div id="setup-progress" class="cc-progress-shell setup-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าการตั้งค่า AI" data-i18n-aria-label="aiSetup.progress.label">
+              <div id="setup-progress-bar" class="cc-progress-bar"></div>
+            </div>
+            <span id="setup-percent" class="setup-percent hidden"></span>
+          </div>
+          <dl class="setup-facts">
+            <div id="setup-size-row" class="hidden">
+              <dt data-i18n="aiSetup.progress.downloaded">ดาวน์โหลดแล้ว</dt>
+              <dd id="setup-size"></dd>
+            </div>
+            <div id="setup-speed-row" class="hidden">
+              <dt data-i18n="aiSetup.progress.speed">ความเร็ว</dt>
+              <dd id="setup-speed"></dd>
+            </div>
+            <div id="setup-eta-row" class="hidden">
+              <dt data-i18n="aiSetup.progress.remaining">เหลืออีกประมาณ</dt>
+              <dd id="setup-eta"></dd>
+            </div>
+          </dl>
+          <p id="setup-status-text" class="setup-note hidden"></p>
+          <p id="setup-close-note" class="setup-note hidden" data-i18n="aiSetup.progress.closeNote">ปิดหน้าต่างนี้ได้ Kotone จะตั้งค่า AI ต่อจนเสร็จ</p>
+        </section>
+
+        <section id="setup-error-card" class="setup-card setup-error-card hidden" aria-labelledby="setup-error-title" aria-live="assertive">
+          <h2 id="setup-error-title" class="setup-card-title"></h2>
+          <p id="setup-error-advice" class="setup-error-advice"></p>
+          <details id="setup-error-technical" class="setup-technical-details hidden" data-developer-only>
+            <summary data-i18n="aiSetup.tech.title">รายละเอียดทางเทคนิค</summary>
+            <dl class="setup-tech-list">
+              <div>
+                <dt data-i18n="aiSetup.tech.stage">ขั้นที่ไม่สำเร็จ</dt>
+                <dd id="setup-error-stage">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="aiSetup.tech.code">รหัสข้อผิดพลาด</dt>
+                <dd id="setup-error-code">—</dd>
+              </div>
+            </dl>
+            <pre id="setup-error-detail" class="setup-error-detail"></pre>
+          </details>
+        </section>
+
+        <p id="setup-notice" class="setup-notice hidden" role="alert"></p>
+      </div>
+    </main>
+
+    <footer class="setup-footer">
+      <button id="setup-copy-btn" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="aiSetup.action.copyDetails">คัดลอกรายละเอียดทางเทคนิค</button>
+      <button id="setup-cancel-btn" class="cc-btn cc-btn-secondary" type="button" data-i18n="dialogue.cancel">ยกเลิก</button>
+      <button id="setup-retry-btn" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="run.retry">ลองอีกครั้ง</button>
+      <button id="setup-start-btn" class="cc-btn cc-btn-primary" type="button" data-i18n="aiSetup.action.install">ติดตั้ง</button>
+      <button id="setup-finish-btn" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="aiSetup.action.finish">เสร็จสิ้น</button>
+    </footer>
+  </body>
+</html>

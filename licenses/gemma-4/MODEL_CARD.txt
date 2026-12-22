@@ -1,0 +1,21 @@
+Model: Gemma 4 E2B (google/gemma-4-E2B-it)
+License: Apache License 2.0
+
+Copyright 2025 Google DeepMind
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Source: https://ai.google.dev/gemma
+HuggingFace: https://huggingface.co/google/gemma-4-E2B-it
+
+Gemma is a family of lightweight, state-of-the-art open models built from the same research and technology used to create the Gemini models.
+
+Gemma 4 is the latest generation of Gemma models. Gemma 4 E2B is an efficient 2B effective parameter model with Per-Layer Embeddings (PLE) architecture, supporting text input/output.
+
+For full terms and model card, see:
+https://ai.google.dev/gemma/terms
+https://huggingface.co/google/gemma-4-E2B-it

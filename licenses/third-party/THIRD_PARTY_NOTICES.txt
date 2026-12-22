@@ -1,0 +1,41 @@
+Third-Party Notices — Kotone VNTranslator
+========================================
+
+This application includes or depends on the following third-party software:
+
+1. Gemma 4 E4B and Gemma 4 E2B (google/gemma-4-E4B-it, google/gemma-4-E2B-it)
+   License: Apache License 2.0
+   See: licenses/gemma-4/LICENSE-APACHE-2.0.txt
+
+2. Gemma 4 E4B and E2B GGUF Quantizations (unsloth/gemma-4-E4B-it-GGUF, unsloth/gemma-4-E2B-it-GGUF)
+   License: Apache License 2.0 (derived from original)
+   See: licenses/gemma-4/LICENSE-APACHE-2.0.txt
+
+3. llama.cpp (https://github.com/ggerganov/llama.cpp)
+   License: MIT License
+   See: licenses/llama-cpp/LICENSE-MIT.txt
+
+4. Tauri v2 (https://tauri.app)
+   License: Apache License 2.0 / MIT
+   See: https://github.com/tauri-apps/tauri
+
+5. Rust Standard Library and dependencies (via Cargo.toml)
+   Various open-source licenses (MIT, Apache 2.0, BSD, etc.)
+   Full dependency tree available via `cargo license`
+
+6. Anuphan font (https://github.com/cadsondemak/Anuphan)
+   Copyright 2019 The Anuphan Project Authors
+   License: SIL Open Font License 1.1
+   See: licenses/anuphan/OFL.txt
+
+7. SQLite (via rusqlite bundled feature)
+   Public Domain
+   See: https://www.sqlite.org/copyright.html
+
+8. WebView2 (Microsoft Edge WebView2 Runtime)
+   Part of Microsoft Edge / Windows
+   Licensed under Microsoft Software License Terms
+
+---
+This file is provided for informational purposes.
+It does not modify the terms of any third-party license.

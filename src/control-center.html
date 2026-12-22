@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="assets/ui/kotone-app.webp" type="image/webp" />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kotone</title>
+    <script type="module" src="/control-center.js" defer></script>
+  </head>
+  <body class="cc-body">
+    <div class="cc-layout">
+      <!-- Icon rail: one item per section; the pages of a section mark its item current -->
+      <nav class="cc-rail" aria-label="เมนูหลัก" data-i18n-aria-label="nav.main">
+        <div class="cc-rail-brand">
+          <img id="cc-nav-icon" class="cc-nav-icon" src="assets/ui/kotone-app.webp" alt="Kotone" />
+          <span id="cc-nav-icon-fallback" class="cc-nav-icon-fallback hidden">K</span>
+        </div>
+        <ul class="cc-rail-list">
+          <li>
+            <button class="cc-nav-btn cc-rail-btn active" type="button" data-page="library" data-rail-section="library" aria-current="page" aria-label="คลังเกม" data-i18n-aria-label="nav.library" data-tooltip="คลังเกม" data-i18n-tooltip="nav.library">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="4.5" height="16" rx="1" /><rect x="10" y="4" width="4.5" height="16" rx="1" /><path d="M16.6 5.4l3.4-0.9 3 14.6-3.4 0.9z" /><path d="M3.5 8h4.5M10 8h4.5M3.5 16h4.5M10 16h4.5" /></svg>
+            </button>
+          </li>
+          <li>
+            <button class="cc-nav-btn cc-rail-btn" type="button" data-page="model" data-rail-section="ai" aria-current="false" aria-label="AI" data-i18n-aria-label="nav.ai" data-tooltip="AI" data-i18n-tooltip="nav.ai">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" /><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21" /><path d="M12 9.5l0.8 1.7 1.7 0.8-1.7 0.8-0.8 1.7-0.8-1.7-1.7-0.8 1.7-0.8z" /></svg>
+            </button>
+          </li>
+          <li>
+            <button class="cc-nav-btn cc-rail-btn" type="button" data-page="settings" data-rail-section="settings" aria-current="false" aria-label="ตั้งค่า" data-i18n-aria-label="nav.settings" data-tooltip="ตั้งค่า" data-i18n-tooltip="nav.settings">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+            </button>
+          </li>
+          <li class="hidden" data-developer-only>
+            <button class="cc-nav-btn cc-rail-btn" type="button" data-page="developer" data-rail-section="developer" aria-current="false" aria-label="นักพัฒนา" data-i18n-aria-label="nav.developer" data-tooltip="นักพัฒนา" data-i18n-tooltip="nav.developer">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></svg>
+            </button>
+          </li>
+        </ul>
+        <div class="cc-rail-footer">
+          <button id="btn-enter-mini-mode" class="cc-rail-btn" type="button" aria-label="ซ่อนหน้าต่าง" data-i18n-aria-label="sidebar.miniMode" data-tooltip="ปิดหน้าต่างนี้เพื่อคืนหน่วยความจำ Kotone ยังทำงานที่ไอคอนข้างนาฬิกา และงานแปลจะทำต่อ" data-i18n-tooltip="sidebar.miniModeTitle">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="13" rx="2" /><path d="M8.5 12.5h7M3.5 20.5h17" /></svg>
+          </button>
+          <span id="app-version-sidebar" class="cc-rail-version"></span>
+        </div>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="cc-main">
+        <p id="mini-mode-error" class="cc-analysis-error cc-shell-error hidden" role="alert"></p>
+        <!-- Library Page: the saved games, the start page -->
+        <section id="page-library" class="cc-page active" aria-labelledby="library-title">
+          <div class="cc-library-layout">
+            <div id="library-companion" class="cc-companion"></div>
+            <div class="cc-library-content">
+              <div class="cc-library-header">
+                <div class="cc-library-heading">
+                  <h2 id="library-title" class="cc-page-title" tabindex="-1" data-i18n="library.title">คลังเกม</h2>
+                  <span id="game-library-status" class="cc-library-status" data-state="analyzing" data-i18n="library.statusLoading">กำลังโหลดคลังเกม...</span>
+                </div>
+                <div class="cc-library-actions">
+                  <button id="btn-refresh-game-library" class="cc-btn cc-btn-secondary" type="button" data-i18n="library.refresh">รีเฟรช</button>
+                  <button id="btn-library-add-game" class="cc-btn cc-btn-primary" type="button" data-i18n="library.addGame">เพิ่มเกม</button>
+                </div>
+              </div>
+              <div id="game-library-error" class="cc-analysis-error hidden" role="alert"></div>
+              <div id="library-empty" class="cc-library-empty hidden">
+                <h3 data-i18n="library.emptyTitle">ยังไม่มีเกมในคลัง</h3>
+                <p data-i18n="library.emptyText">เลือกโฟลเดอร์หรือไฟล์ .exe ของเกมที่ติดตั้งไว้ในเครื่อง แล้วแปลเป็นภาษาไทยได้จากหน้านี้</p>
+                <button id="btn-library-empty-add-game" class="cc-btn cc-btn-primary" type="button" data-i18n="library.addGame">เพิ่มเกม</button>
+              </div>
+              <ul id="game-library-list" class="cc-game-grid" aria-label="เกมในคลัง" data-i18n-aria-label="library.games"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Page: one saved game, opened from its Library card -->
+        <section id="page-game" class="cc-page" aria-labelledby="game-title">
+          <button id="btn-game-back" class="cc-back-btn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+            <span data-i18n="game.back">กลับไปคลังเกม</span>
+          </button>
+          <p id="game-empty" class="cc-game-empty hidden" data-i18n="game.noGame">ยังไม่ได้เปิดเกม เลือกเกมจากคลังเกมก่อน</p>
+          <div id="game-content">
+            <div class="cc-game-header">
+              <div id="game-cover" class="cc-game-cover cc-game-cover--header"></div>
+              <div class="cc-game-header-text">
+                <div id="game-title-row" class="cc-game-title-row">
+                  <h2 id="game-title" class="cc-page-title" tabindex="-1"></h2>
+                  <button id="btn-game-rename" class="cc-icon-btn" type="button" aria-label="เปลี่ยนชื่อเกม" data-i18n-aria-label="game.rename" title="เปลี่ยนชื่อเกม" data-i18n-title="game.rename">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+                  </button>
+                </div>
+                <form id="game-rename-form" class="cc-rename-form hidden">
+                  <label for="game-rename-input" class="cc-visually-hidden" data-i18n="game.renameLabel">ชื่อเกม</label>
+                  <input id="game-rename-input" class="cc-text-input" type="text" autocomplete="off" spellcheck="false" />
+                  <button id="btn-game-rename-save" class="cc-btn cc-btn-primary" type="submit" data-i18n="game.renameSave">บันทึก</button>
+                  <button id="btn-game-rename-cancel" class="cc-btn cc-btn-secondary" type="button" data-i18n="dialogue.cancel">ยกเลิก</button>
+                  <p id="game-rename-error" class="cc-analysis-error cc-rename-error hidden" role="alert"></p>
+                </form>
+                <div class="cc-game-meta">
+                  <span id="game-engine" class="cc-badge"></span>
+                </div>
+                <div class="cc-game-path-row">
+                  <span data-i18n="game.installPath">ตำแหน่งเกม</span>
+                  <code id="game-install-path" class="cc-game-path"></code>
+                </div>
+                <div class="cc-game-header-actions">
+                  <button id="btn-game-cover-choose" class="cc-btn cc-btn-secondary" type="button" data-i18n="gameCard.menuChooseCover">เปลี่ยนภาพปก</button>
+                  <button id="btn-game-cover-reset" class="cc-btn cc-btn-secondary" type="button" data-i18n="gameCard.menuAutoCover">ใช้ภาพปกอัตโนมัติ</button>
+                  <button id="btn-game-reanalyze" class="cc-btn cc-btn-secondary" type="button" data-i18n="game.reanalyze">ตรวจเกมอีกครั้ง</button>
+                </div>
+                <p id="game-relink-reason" class="cc-run-step hidden"></p>
+                <div id="game-page-error" class="cc-analysis-error hidden" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="cc-dashboard-workbench">
+              <section id="dashboard-k4-run" class="cc-info-panel cc-translation-panel" aria-labelledby="translation-title">
+                <div class="cc-section-heading">
+                  <h3 id="translation-title" tabindex="-1" data-i18n="run.title">การแปล</h3>
+                </div>
+                <div id="translation-companion" class="cc-companion cc-companion--banner hidden"></div>
+                <p id="k4-run-state" class="cc-progress-headline" data-tone="muted"></p>
+                <div id="k4-run-progress-shell" class="cc-progress-shell cc-run-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าการแปล" data-i18n-aria-label="run.progressLabel">
+                  <div id="k4-run-progress" class="cc-progress-bar"></div>
+                </div>
+                <p id="k4-run-progress-label" class="cc-progress-percent hidden"></p>
+                <p id="k4-run-step" class="cc-run-step"></p>
+                <p id="k4-run-announcer" class="cc-visually-hidden" aria-live="polite"></p>
+                <ol id="install-steps" class="cc-install-steps hidden" aria-label="ขั้นตอน" data-i18n-aria-label="install.steps"></ol>
+                <p id="install-result-note" class="cc-run-step hidden"></p>
+                <p id="status-last-error" class="cc-analysis-error hidden" role="alert"></p>
+                <div id="k4-pipeline-error" class="cc-analysis-error hidden"></div>
+                <div class="cc-run-actions" aria-label="ปุ่มควบคุมการแปล" data-i18n-aria-label="run.controls">
+                  <button id="btn-k4-primary" class="cc-btn cc-btn-primary hidden" type="button"></button>
+                  <button id="btn-translate-rest" class="cc-btn cc-btn-secondary hidden" type="button" disabled></button>
+                  <button id="btn-game-uninstall" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="run.uninstall">ถอดคำแปลออกจากเกม</button>
+                </div>
+                <p id="k4-primary-reason" class="cc-run-step hidden"></p>
+                <p id="translation-tray-note" class="cc-settings-note hidden" data-i18n="run.trayNote">ปิดหน้าต่างนี้ได้ Kotone จะทำงานต่อที่ไอคอนข้างนาฬิกา</p>
+                <!-- Developer mode only: the separate patch steps and the technical run details -->
+                <div id="translation-developer" class="hidden" data-developer-only>
+                  <details id="k4-patch-proof" class="cc-run-proof-controls">
+                    <summary data-i18n="run.patchProof">ขั้นตอน patch ขั้นสูง</summary>
+                    <div class="cc-run-actions cc-run-actions-secondary" aria-label="ปุ่ม patch ขั้นสูง" data-i18n-aria-label="run.patchControls">
+                      <button id="btn-k4-dry-run" class="cc-btn cc-btn-secondary" type="button" data-i18n="run.dryRun">ทดลองติดตั้ง</button>
+                      <button id="btn-k4-apply" class="cc-btn cc-btn-secondary" type="button" data-i18n="run.apply">ติดตั้ง</button>
+                      <button id="btn-k4-verify" class="cc-btn cc-btn-secondary" type="button" data-i18n="run.verify">ตรวจสอบ</button>
+                      <button id="btn-k4-remove" class="cc-btn cc-btn-secondary" type="button" data-i18n="run.remove">ถอดออก</button>
+                    </div>
+                  </details>
+                  <details id="k4-technical-details" class="cc-k4-technical-details">
+                    <summary data-i18n="run.technical">ข้อมูลทางเทคนิค</summary>
+                    <dl class="cc-info-dl k4-status-summary">
+                      <dt data-i18n="run.detail">รายละเอียดล่าสุด</dt><dd id="k4-run-detail">—</dd>
+                      <dt data-i18n="run.checkpoint">จุดบันทึก</dt><dd id="k4-run-checkpoint">—</dd>
+                      <dt data-i18n="run.results">ผลลัพธ์</dt><dd id="k4-run-counts">—</dd>
+                      <dt data-i18n="run.installResult">ผลการติดตั้งล่าสุด</dt><dd id="install-detail">—</dd>
+                      <dt data-i18n="run.overall">ภาพรวม</dt><dd id="k4-pipeline-overall">—</dd>
+                      <dt data-i18n="run.backendProof">การทดสอบ backend</dt><dd id="k4-pipeline-backend">—</dd>
+                      <dt data-i18n="run.modelRuntime">AI/ตัวรันโมเดล</dt><dd id="k4-pipeline-model">—</dd>
+                      <dt data-i18n="run.gameE2e">ทดสอบกับเกมจริง</dt><dd id="k4-pipeline-game-e2e">—</dd>
+                      <dt data-i18n="run.gameWrite">การเขียนไฟล์เกม</dt><dd id="k4-pipeline-game-write">—</dd>
+                      <dt data-i18n="run.gate">ด่านตรวจ AI</dt><dd id="k4-model-gate-status">—</dd>
+                      <dt data-i18n="run.activeModel">โมเดลที่ใช้</dt><dd id="k4-model-gate-active">—</dd>
+                      <dt data-i18n="run.runtime">ตัวรัน</dt><dd id="k4-model-gate-runtime">—</dd>
+                      <dt data-i18n="run.admission">การอนุญาตให้แปล</dt><dd id="k4-model-gate-admission">—</dd>
+                      <dt data-i18n="run.targetLanguage">ภาษาปลายทาง</dt><dd id="k4-model-gate-target">—</dd>
+                      <dt data-i18n="run.context">ขนาด context</dt><dd id="k4-model-gate-context">—</dd>
+                    </dl>
+                    <ul id="k4-run-log" class="cc-detail-list cc-run-log"></ul>
+                  </details>
+                </div>
+              </section>
+
+              <section id="game-setup-section" class="cc-info-panel cc-setup-panel" aria-labelledby="game-setup-title">
+                <div class="cc-section-heading">
+                  <h3 id="game-setup-title" tabindex="-1" data-i18n="setup.title">การเตรียมเกม</h3>
+                </div>
+                <ul id="game-setup-checklist" class="cc-setup-checklist"></ul>
+              </section>
+            </div>
+
+            <section class="cc-game-section" aria-labelledby="game-language-title">
+              <h3 id="game-language-title" class="cc-game-section-title" data-i18n="game.sectionLanguage">ภาษาและการแก้คำแปล</h3>
+              <div class="cc-settings-group">
+                <label for="target-lang-select" data-i18n="correction.targetLanguage">ภาษาปลายทาง</label>
+                <select id="target-lang-select">
+                  <option value="th" selected data-i18n="correction.thai">ไทย</option>
+                </select>
+              </div>
+              <details class="cc-settings-group cc-support-details">
+                <summary data-i18n="correction.title">แก้คำแปลเอง</summary>
+                <p id="correction-hint" class="cc-settings-note"></p>
+                <label for="correction-source" data-i18n="correction.source">ประโยคต้นฉบับ</label>
+                <textarea id="correction-source" placeholder="ข้อความต้นฉบับ…" data-i18n-placeholder="correction.sourcePlaceholder" rows="2"></textarea>
+                <label for="correction-target" data-i18n="correction.target">คำแปลที่แก้แล้ว</label>
+                <textarea id="correction-target" placeholder="คำแปลที่ถูกต้อง…" data-i18n-placeholder="correction.targetPlaceholder" rows="2"></textarea>
+                <button id="btn-save-correction" class="cc-btn cc-btn-primary" type="button" disabled data-i18n="correction.save">บันทึกคำแก้</button>
+                <p id="correction-result" class="cc-settings-note hidden" role="status"></p>
+                <div id="correction-error" class="cc-analysis-error hidden" role="alert"></div>
+              </details>
+            </section>
+
+            <section id="game-characters-section" class="cc-library-panel cc-game-section" aria-labelledby="game-characters-title">
+              <div class="cc-section-heading">
+                <h3 id="game-characters-title" tabindex="-1" data-i18n="game.sectionCharacters">ตัวละคร</h3>
+              </div>
+              <div id="game-characters"></div>
+            </section>
+
+            <section id="game-jobs-section" class="cc-library-panel cc-game-section" aria-labelledby="translation-history-title">
+              <div class="cc-section-heading">
+                <h3 id="translation-history-title" tabindex="-1" data-i18n="game.sectionJobs">ประวัติการแปล</h3>
+                <span id="translation-history-status" class="cc-analysis-status" data-state="idle" data-i18n="jobs.statusNotLoaded">ยังไม่ได้โหลด</span>
+              </div>
+              <div id="translation-history-error" class="cc-analysis-error hidden"></div>
+              <div id="translation-history-list" class="cc-profile-grid">
+                <div class="cc-empty-state" data-i18n="jobs.empty">ยังไม่มีการแปล</div>
+              </div>
+            </section>
+
+            <div class="cc-danger-zone">
+              <button id="btn-game-remove" class="cc-btn cc-btn-danger" type="button" data-i18n="gameCard.menuRemove">นำออกจากคลัง</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI page: the local AI that translates games, in plain words -->
+        <section id="page-model" class="cc-page" aria-labelledby="ai-title">
+          <h2 id="ai-title" class="cc-page-title" tabindex="-1" data-i18n="ai.title">AI ที่ใช้แปล</h2>
+          <p class="cc-page-intro" data-i18n="ai.intro">เลือก AI ที่จะให้แปลเกม เปลี่ยนเมื่อไรก็ได้ บรรทัดที่แปลแล้วยังอยู่ครบ</p>
+          <div id="ai-engine"></div>
+          <div id="ai-local">
+            <section class="cc-info-panel cc-ai-panel" aria-labelledby="ai-current-title">
+              <h3 id="ai-current-title" class="cc-ai-panel-title" tabindex="-1" data-i18n="ai.current">AI ในเครื่อง</h3>
+              <p id="ai-model-name" class="cc-ai-model-name">—</p>
+              <ul id="ai-model-facts" class="cc-ai-model-facts"></ul>
+              <p id="ai-state" class="cc-progress-headline" data-tone="muted" aria-live="polite" data-i18n="ai.state.checking">กำลังตรวจสถานะ...</p>
+              <p id="ai-state-reason" class="cc-ai-reason hidden"></p>
+              <div class="cc-run-actions">
+                <button id="btn-open-setup" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="ai.action.setup">ตั้งค่า AI ในเครื่อง</button>
+                <button id="btn-reconnect" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="ai.action.start">เริ่ม AI ตอนนี้</button>
+                <button id="btn-stop-ai" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="ai.action.stop">ปิด AI ตอนนี้</button>
+                <button id="btn-check-health" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="ai.action.check">ตรวจอีกครั้ง</button>
+              </div>
+              <div id="model-catalog-error" class="cc-analysis-error hidden" role="alert"></div>
+            </section>
+            <section class="cc-info-panel cc-ai-panel" aria-labelledby="ai-models-title">
+              <h3 id="ai-models-title" class="cc-ai-panel-title" data-i18n="ai.models">เปลี่ยนโมเดล AI</h3>
+              <p id="model-selector-help" class="cc-settings-note" data-i18n="ai.modelsNote">เลือกโมเดลจากรายการ ถ้ายังไม่ได้ติดตั้ง กดตั้งค่า AI ในเครื่องเพื่อดาวน์โหลด การเปลี่ยนโมเดลจะหยุด AI ที่ทำงานอยู่</p>
+              <div id="model-catalog-list" class="cc-model-selector-panel">
+                <div class="cc-empty-state" data-i18n="ai.modelsLoading">กำลังโหลดรายการโมเดล...</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="page-settings" class="cc-page" aria-labelledby="settings-title">
+          <h2 id="settings-title" class="cc-page-title" tabindex="-1" data-i18n="settings.title">ตั้งค่า</h2>
+          <div class="cc-settings-group">
+            <h4 data-i18n="settings.general">ทั่วไป</h4>
+            <div class="cc-setting-row">
+              <label for="setting-ui-language" data-i18n="settings.language">ภาษาที่แสดง</label>
+              <select id="setting-ui-language" class="cc-select" data-app-setting="ui_language" disabled>
+                <option value="th" lang="th" translate="no">ไทย</option>
+                <option value="en" lang="en" translate="no">English</option>
+              </select>
+            </div>
+            <div class="cc-setting-row">
+              <label for="setting-theme" data-i18n="settings.theme">ธีม</label>
+              <select id="setting-theme" class="cc-select" data-app-setting="theme" disabled>
+                <option value="system" data-i18n="settings.themeSystem">ตาม Windows</option>
+                <option value="dark" data-i18n="settings.themeDark">มืด</option>
+                <option value="light" data-i18n="settings.themeLight">สว่าง</option>
+              </select>
+            </div>
+            <label class="cc-toggle"><input type="checkbox" id="setting-close-to-tray" data-app-setting="close_to_tray" disabled /> <span data-i18n="settings.closeToTray">เปิด Kotone ค้างไว้ข้างนาฬิกาเมื่อปิดหน้าต่าง (งานแปลที่ทำอยู่ทำต่อเสมอ)</span></label>
+            <label class="cc-toggle"><input type="checkbox" id="setting-keep-awake" data-app-setting="keep_awake_during_translation" disabled /> <span data-i18n="settings.keepAwake">ไม่ให้คอมพิวเตอร์เข้าโหมดพักระหว่างแปลหรือดาวน์โหลด AI</span></label>
+            <label class="cc-toggle"><input type="checkbox" id="setting-developer-mode" data-app-setting="developer_mode" disabled /> <span data-i18n="settings.developerMode">โหมดนักพัฒนา (แสดงหน้านักพัฒนา ปุ่มติดตั้งคำแปลแบบแยกขั้น และข้อมูลทางเทคนิค)</span></label>
+            <div id="app-settings-error" class="cc-analysis-error hidden" role="alert"></div>
+          </div>
+          <div class="cc-settings-group">
+            <h4 data-i18n="settings.data">ข้อมูล</h4>
+            <dl class="cc-info-dl cc-storage-stats" aria-live="polite">
+              <dt data-i18n="settings.dataTotal">ข้อมูล Kotone บนดิสก์</dt><dd id="app-data-total">—</dd>
+              <dt data-i18n="settings.dataRuntime">ตัวรัน AI และโมเดล</dt><dd id="app-data-runtime">—</dd>
+              <dt data-i18n="settings.dataCache">ฐานข้อมูลการแปล</dt><dd id="app-data-cache">—</dd>
+              <dt data-i18n="settings.dataFolder">โฟลเดอร์ข้อมูล</dt><dd id="app-data-path">—</dd>
+            </dl>
+            <!-- Developer mode only: the database connection and integrity facts -->
+            <details id="settings-technical-details" class="cc-k4-technical-details hidden" data-developer-only>
+              <summary data-i18n="settings.technical">ข้อมูลทางเทคนิค</summary>
+              <dl class="cc-info-dl">
+                <dt data-i18n="settings.dataModels">ไฟล์โมเดล</dt><dd id="app-data-models">—</dd>
+                <dt data-i18n="settings.dataSqlitePath">การเชื่อมต่อ SQLite</dt><dd id="app-data-sqlite-path">—</dd>
+                <dt data-i18n="settings.dataSqliteStatus">ความสมบูรณ์ของ SQLite</dt><dd id="app-data-sqlite-status">—</dd>
+                <dt data-i18n="settings.dataSkipped">รายการที่ข้าม</dt><dd id="app-data-skipped">—</dd>
+              </dl>
+            </details>
+            <p class="cc-settings-note" data-i18n="settings.dataNote">ตัวเลขนี้นับข้อมูลของ Kotone ในเครื่อง รวมตัวรัน AI โมเดล AI และฐานข้อมูลการแปล ถอนการติดตั้ง Kotone แล้วข้อมูลนี้ยังอยู่ เว้นแต่จะเลือกลบข้อมูลของแอปในหน้าถอนการติดตั้ง</p>
+            <div class="cc-run-actions">
+              <button id="btn-refresh-storage" class="cc-btn cc-btn-secondary" type="button" data-i18n="settings.dataRefresh">คำนวณขนาดใหม่</button>
+              <button id="btn-clear-cache" class="cc-btn cc-btn-secondary" type="button" data-i18n="settings.clearCache">ล้างข้อความแปลเก่าที่จำไว้</button>
+            </div>
+            <p id="clear-cache-result" class="cc-settings-note hidden" role="status"></p>
+            <div id="clear-cache-error" class="cc-analysis-error hidden" role="alert"></div>
+          </div>
+          <div class="cc-settings-group">
+            <h4 data-i18n="settings.about">เกี่ยวกับ</h4>
+            <p class="cc-about-name"><span translate="no">Kotone VNTranslator</span> <span id="app-version-about"></span></p>
+            <p class="cc-about-tagline" data-i18n="settings.aboutTagline">แปลวิชวลโนเวลด้วย AI</p>
+            <p class="cc-about-note" data-i18n="settings.aboutPrivacy">การแปลเกมทำงานบนเครื่องของคุณทั้งหมด</p>
+            <button id="btn-show-licenses" class="cc-btn cc-btn-secondary" type="button" data-i18n="settings.licenses">สัญญาอนุญาตของซอฟต์แวร์ที่ใช้</button>
+          </div>
+        </section>
+
+        <!-- Developer page: test tools and technical facts, shown only in developer mode -->
+        <section id="page-developer" class="cc-page" aria-labelledby="developer-title">
+          <h2 id="developer-title" class="cc-page-title" tabindex="-1" data-i18n="developer.title">นักพัฒนา</h2>
+          <p class="cc-page-intro" data-i18n="developer.intro">เครื่องมือทดสอบและข้อมูลทางเทคนิค แสดงเฉพาะเมื่อเปิดโหมดนักพัฒนา</p>
+
+          <section id="developer-local-chat" class="cc-info-panel cc-dev-section" aria-labelledby="developer-local-chat-title">
+            <h3 id="developer-local-chat-title" class="cc-dev-section-title" tabindex="-1" data-i18n="developer.chat.localTitle">ทดสอบแชตกับ AI ในเครื่อง</h3>
+            <p class="cc-settings-note" data-i18n="developer.chat.localNote">ส่งข้อความธรรมดาไปยัง AI ในเครื่องที่ทำงานอยู่ ถ้าได้คำตอบแปลว่าโมเดลโหลดแล้วและตอบสนอง ไม่กระทบคำแปลหรือประวัติการแปล</p>
+            <div class="cc-settings-group">
+              <label for="chat-test-model" data-i18n="developer.chat.model">โมเดล</label>
+              <select id="chat-test-model" class="cc-select" disabled>
+                <option value="" data-i18n="developer.chat.loadingModels">กำลังโหลดโมเดลที่ติดตั้ง...</option>
+              </select>
+              <div class="cc-chat-mode-row">
+                <label class="cc-toggle-field">
+                  <input type="checkbox" id="chat-test-kotone-mode" />
+                  <span data-i18n="developer.chat.kotoneMode">โหมด Kotone</span>
+                </label>
+                <button id="chat-test-reset" class="cc-btn cc-btn-secondary" type="button" data-i18n="developer.chat.reset">เริ่มแชตใหม่</button>
+                <button id="chat-test-refresh-models" class="cc-btn cc-btn-secondary" type="button" data-i18n="developer.chat.refreshModels">ตรวจโมเดลอีกครั้ง</button>
+              </div>
+            </div>
+            <p id="chat-test-model-note" class="cc-settings-note"></p>
+            <div id="chat-test-terminal" class="cc-chat-terminal" aria-live="polite">
+              <div class="cc-chat-empty" data-i18n="developer.chat.localEmpty">ยังไม่มีข้อความ เริ่ม AI ที่หน้า AI แล้วส่งข้อความด้านล่าง</div>
+            </div>
+            <div id="chat-test-error" class="cc-analysis-error hidden" role="alert"></div>
+            <div class="cc-chat-input-row">
+              <textarea id="chat-test-input" class="cc-chat-input" placeholder="เลือกโมเดลที่โหลดอยู่ก่อน..." data-i18n-placeholder="developer.chat.chooseLoadedModel" aria-label="ข้อความ" data-i18n-aria-label="developer.chat.message" autocomplete="off" spellcheck="true" rows="2" disabled></textarea>
+              <button id="chat-test-stop" class="cc-btn cc-btn-secondary hidden" type="button" disabled data-i18n="developer.chat.stop">หยุด</button>
+              <button id="chat-test-send" class="cc-btn cc-btn-primary" type="button" disabled data-i18n="developer.chat.send">ส่ง</button>
+            </div>
+          </section>
+
+          <section id="developer-cloud-chat" class="cc-info-panel cc-dev-section" aria-labelledby="developer-cloud-chat-title">
+            <h3 id="developer-cloud-chat-title" class="cc-dev-section-title" tabindex="-1" data-i18n="developer.chat.cloudTitle">ทดสอบแชตกับ AI แบบคลาวด์</h3>
+            <p class="cc-settings-note" data-i18n="developer.chat.cloudNote">ใช้คีย์ที่บันทึกไว้กับรายการโมเดลที่ Kotone กำหนดไว้ของผู้ให้บริการนั้น ยังไม่ได้ใช้ในการแปลจริง บันทึกคีย์ในส่วนคีย์ผู้ให้บริการด้านล่างก่อน</p>
+            <div class="cc-settings-group">
+              <label for="cloud-chat-test-provider" data-i18n="developer.chat.provider">ผู้ให้บริการ</label>
+              <select id="cloud-chat-test-provider" class="cc-select">
+                <option value="" data-i18n="developer.chat.chooseProvider">เลือกผู้ให้บริการที่ตั้งค่าไว้...</option>
+              </select>
+              <label for="cloud-chat-test-model" data-i18n="developer.chat.model">โมเดล</label>
+              <select id="cloud-chat-test-model" class="cc-select" disabled>
+                <option value="" data-i18n="developer.chat.chooseProviderFirst">เลือกผู้ให้บริการก่อน...</option>
+              </select>
+              <div class="cc-chat-mode-row">
+                <label class="cc-toggle-field">
+                  <input type="checkbox" id="cloud-chat-test-kotone-mode" />
+                  <span data-i18n="developer.chat.kotoneMode">โหมด Kotone</span>
+                </label>
+                <button id="cloud-chat-test-reset" class="cc-btn cc-btn-secondary" type="button" data-i18n="developer.chat.reset">เริ่มแชตใหม่</button>
+              </div>
+            </div>
+            <div id="cloud-chat-test-terminal" class="cc-chat-terminal" aria-live="polite">
+              <div class="cc-chat-empty" data-i18n="developer.chat.empty">ยังไม่มีข้อความ</div>
+            </div>
+            <div id="cloud-chat-test-error" class="cc-analysis-error hidden" role="alert"></div>
+            <div class="cc-chat-input-row">
+              <textarea id="cloud-chat-test-input" class="cc-chat-input" placeholder="เลือกผู้ให้บริการและโมเดลก่อน..." data-i18n-placeholder="developer.chat.chooseProviderModel" aria-label="ข้อความ" data-i18n-aria-label="developer.chat.message" autocomplete="off" spellcheck="true" rows="2" disabled></textarea>
+              <button id="cloud-chat-test-stop" class="cc-btn cc-btn-secondary hidden" type="button" disabled data-i18n="developer.chat.stop">หยุด</button>
+              <button id="cloud-chat-test-send" class="cc-btn cc-btn-primary" type="button" disabled data-i18n="developer.chat.send">ส่ง</button>
+            </div>
+          </section>
+
+          <section id="developer-cloud-keys" class="cc-info-panel cc-dev-section" aria-labelledby="developer-cloud-keys-title">
+            <div class="cc-section-heading">
+              <h3 id="developer-cloud-keys-title" class="cc-dev-section-title" data-i18n="developer.cloud.title">คีย์ผู้ให้บริการ AI แบบคลาวด์</h3>
+              <span class="cc-analysis-status" data-state="info" data-i18n="developer.cloud.testOnly">ใช้ทดสอบเท่านั้น ยังไม่ได้ใช้ในการแปลจริง</span>
+            </div>
+            <p class="cc-settings-note" data-i18n="developer.cloud.note">กดบันทึกเพื่อตรวจคีย์ก่อน แล้วจึงเปิดรายการโมเดลของผู้ให้บริการนั้น คีย์ถูกเก็บใน Windows Credential Manager และแอปไม่แสดงคีย์ที่บันทึกไว้อีก</p>
+            <div id="cloud-provider-error" class="cc-analysis-error hidden" role="alert"></div>
+            <div class="cc-profile-grid">
+              <article class="cc-profile-card cc-cloud-provider-card" data-cloud-provider-card="openai">
+                <div class="cc-profile-card-head">
+                  <div>
+                    <h4 translate="no">OpenAI</h4>
+                    <p class="cc-dev-endpoint" translate="no">chat/completions · api.openai.com</p>
+                  </div>
+                  <span class="cc-analysis-status" data-cloud-status="openai" data-state="unknown" data-i18n="developer.cloud.notConfigured">ยังไม่ได้ตั้งค่า</span>
+                </div>
+                <div class="cc-cloud-key-chip hidden" data-cloud-key-chip="openai"></div>
+                <div class="cc-cloud-key-row">
+                  <input type="password" data-cloud-key-input="openai" class="cc-chat-input" placeholder="คีย์ API (sk-...)" data-i18n-placeholder="developer.cloud.keyPlaceholder" aria-label="คีย์ API ของ OpenAI" data-i18n-aria-label="developer.cloud.keyLabel" data-i18n-params='{"prefix":"sk-...","provider":"OpenAI"}' autocomplete="off" spellcheck="false" />
+                  <button type="button" class="cc-key-visibility-toggle" data-cloud-key-toggle="openai" aria-pressed="false" title="แสดงคีย์ที่กำลังพิมพ์" data-i18n-title="developer.cloud.showKey" aria-label="แสดงหรือซ่อนคีย์ API ที่กำลังพิมพ์" data-i18n-aria-label="developer.cloud.toggleKey"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+                </div>
+                <dl class="cc-profile-meta" data-cloud-result="openai"></dl>
+                <label class="cc-field-label" for="cloud-model-openai" data-i18n="developer.cloud.model">โมเดลคลาวด์</label>
+                <select id="cloud-model-openai" class="cc-select cc-cloud-model-select" data-cloud-model-select="openai" disabled>
+                  <option value="" data-i18n="developer.cloud.none">ไม่ใช้</option>
+                </select>
+                <div class="cc-cloud-card-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" data-cloud-save-provider="openai" data-i18n="developer.cloud.save">บันทึกคีย์</button>
+                  <button class="cc-btn cc-btn-secondary" type="button" data-cloud-remove-provider="openai" disabled title="ยังไม่มีคีย์ที่บันทึกไว้" data-i18n-title="developer.cloud.removeTitleNoKey" data-i18n="developer.cloud.remove">ลบคีย์</button>
+                </div>
+              </article>
+              <article class="cc-profile-card cc-cloud-provider-card" data-cloud-provider-card="gemini">
+                <div class="cc-profile-card-head">
+                  <div>
+                    <h4 translate="no">Gemini</h4>
+                    <p class="cc-dev-endpoint" translate="no">generativelanguage.googleapis.com</p>
+                  </div>
+                  <span class="cc-analysis-status" data-cloud-status="gemini" data-state="unknown" data-i18n="developer.cloud.notConfigured">ยังไม่ได้ตั้งค่า</span>
+                </div>
+                <div class="cc-cloud-key-chip hidden" data-cloud-key-chip="gemini"></div>
+                <div class="cc-cloud-key-row">
+                  <input type="password" data-cloud-key-input="gemini" class="cc-chat-input" placeholder="คีย์ API (AIza...)" data-i18n-placeholder="developer.cloud.keyPlaceholder" aria-label="คีย์ API ของ Gemini" data-i18n-aria-label="developer.cloud.keyLabel" data-i18n-params='{"prefix":"AIza...","provider":"Gemini"}' autocomplete="off" spellcheck="false" />
+                  <button type="button" class="cc-key-visibility-toggle" data-cloud-key-toggle="gemini" aria-pressed="false" title="แสดงคีย์ที่กำลังพิมพ์" data-i18n-title="developer.cloud.showKey" aria-label="แสดงหรือซ่อนคีย์ API ที่กำลังพิมพ์" data-i18n-aria-label="developer.cloud.toggleKey"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+                </div>
+                <dl class="cc-profile-meta" data-cloud-result="gemini"></dl>
+                <label class="cc-field-label" for="cloud-model-gemini" data-i18n="developer.cloud.model">โมเดลคลาวด์</label>
+                <select id="cloud-model-gemini" class="cc-select cc-cloud-model-select" data-cloud-model-select="gemini" disabled>
+                  <option value="" data-i18n="developer.cloud.none">ไม่ใช้</option>
+                </select>
+                <div class="cc-cloud-card-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" data-cloud-save-provider="gemini" data-i18n="developer.cloud.save">บันทึกคีย์</button>
+                  <button class="cc-btn cc-btn-secondary" type="button" data-cloud-remove-provider="gemini" disabled title="ยังไม่มีคีย์ที่บันทึกไว้" data-i18n-title="developer.cloud.removeTitleNoKey" data-i18n="developer.cloud.remove">ลบคีย์</button>
+                </div>
+              </article>
+              <article class="cc-profile-card cc-cloud-provider-card" data-cloud-provider-card="deepseek">
+                <div class="cc-profile-card-head">
+                  <div>
+                    <h4 translate="no">DeepSeek</h4>
+                    <p class="cc-dev-endpoint" translate="no">chat/completions · api.deepseek.com</p>
+                  </div>
+                  <span class="cc-analysis-status" data-cloud-status="deepseek" data-state="unknown" data-i18n="developer.cloud.notConfigured">ยังไม่ได้ตั้งค่า</span>
+                </div>
+                <div class="cc-cloud-key-chip hidden" data-cloud-key-chip="deepseek"></div>
+                <div class="cc-cloud-key-row">
+                  <input type="password" data-cloud-key-input="deepseek" class="cc-chat-input" placeholder="คีย์ API (sk-...)" data-i18n-placeholder="developer.cloud.keyPlaceholder" aria-label="คีย์ API ของ DeepSeek" data-i18n-aria-label="developer.cloud.keyLabel" data-i18n-params='{"prefix":"sk-...","provider":"DeepSeek"}' autocomplete="off" spellcheck="false" />
+                  <button type="button" class="cc-key-visibility-toggle" data-cloud-key-toggle="deepseek" aria-pressed="false" title="แสดงคีย์ที่กำลังพิมพ์" data-i18n-title="developer.cloud.showKey" aria-label="แสดงหรือซ่อนคีย์ API ที่กำลังพิมพ์" data-i18n-aria-label="developer.cloud.toggleKey"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+                </div>
+                <dl class="cc-profile-meta" data-cloud-result="deepseek"></dl>
+                <label class="cc-field-label" for="cloud-model-deepseek" data-i18n="developer.cloud.model">โมเดลคลาวด์</label>
+                <select id="cloud-model-deepseek" class="cc-select cc-cloud-model-select" data-cloud-model-select="deepseek" disabled>
+                  <option value="" data-i18n="developer.cloud.none">ไม่ใช้</option>
+                </select>
+                <div class="cc-cloud-card-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" data-cloud-save-provider="deepseek" data-i18n="developer.cloud.save">บันทึกคีย์</button>
+                  <button class="cc-btn cc-btn-secondary" type="button" data-cloud-remove-provider="deepseek" disabled title="ยังไม่มีคีย์ที่บันทึกไว้" data-i18n-title="developer.cloud.removeTitleNoKey" data-i18n="developer.cloud.remove">ลบคีย์</button>
+                </div>
+              </article>
+              <article class="cc-profile-card cc-cloud-provider-card" data-cloud-provider-card="qwen">
+                <div class="cc-profile-card-head">
+                  <div>
+                    <h4 translate="no">Qwen</h4>
+                    <p class="cc-dev-endpoint" translate="no">OpenAI-compatible · dashscope.aliyuncs.com</p>
+                  </div>
+                  <span class="cc-analysis-status" data-cloud-status="qwen" data-state="unknown" data-i18n="developer.cloud.notConfigured">ยังไม่ได้ตั้งค่า</span>
+                </div>
+                <div class="cc-cloud-key-chip hidden" data-cloud-key-chip="qwen"></div>
+                <div class="cc-cloud-key-row">
+                  <input type="password" data-cloud-key-input="qwen" class="cc-chat-input" placeholder="คีย์ API (sk-...)" data-i18n-placeholder="developer.cloud.keyPlaceholder" aria-label="คีย์ API ของ Qwen" data-i18n-aria-label="developer.cloud.keyLabel" data-i18n-params='{"prefix":"sk-...","provider":"Qwen"}' autocomplete="off" spellcheck="false" />
+                  <button type="button" class="cc-key-visibility-toggle" data-cloud-key-toggle="qwen" aria-pressed="false" title="แสดงคีย์ที่กำลังพิมพ์" data-i18n-title="developer.cloud.showKey" aria-label="แสดงหรือซ่อนคีย์ API ที่กำลังพิมพ์" data-i18n-aria-label="developer.cloud.toggleKey"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+                </div>
+                <dl class="cc-profile-meta" data-cloud-result="qwen"></dl>
+                <label class="cc-field-label" for="cloud-model-qwen" data-i18n="developer.cloud.model">โมเดลคลาวด์</label>
+                <select id="cloud-model-qwen" class="cc-select cc-cloud-model-select" data-cloud-model-select="qwen" disabled>
+                  <option value="" data-i18n="developer.cloud.none">ไม่ใช้</option>
+                </select>
+                <div class="cc-cloud-card-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" data-cloud-save-provider="qwen" data-i18n="developer.cloud.save">บันทึกคีย์</button>
+                  <button class="cc-btn cc-btn-secondary" type="button" data-cloud-remove-provider="qwen" disabled title="ยังไม่มีคีย์ที่บันทึกไว้" data-i18n-title="developer.cloud.removeTitleNoKey" data-i18n="developer.cloud.remove">ลบคีย์</button>
+                </div>
+              </article>
+              <article class="cc-profile-card cc-cloud-provider-card" data-cloud-provider-card="claude">
+                <div class="cc-profile-card-head">
+                  <div>
+                    <h4 translate="no">Claude</h4>
+                    <p class="cc-dev-endpoint" translate="no">Messages API · api.anthropic.com</p>
+                  </div>
+                  <span class="cc-analysis-status" data-cloud-status="claude" data-state="unknown" data-i18n="developer.cloud.notConfigured">ยังไม่ได้ตั้งค่า</span>
+                </div>
+                <div class="cc-cloud-key-chip hidden" data-cloud-key-chip="claude"></div>
+                <div class="cc-cloud-key-row">
+                  <input type="password" data-cloud-key-input="claude" class="cc-chat-input" placeholder="คีย์ API (sk-ant-...)" data-i18n-placeholder="developer.cloud.keyPlaceholder" aria-label="คีย์ API ของ Claude" data-i18n-aria-label="developer.cloud.keyLabel" data-i18n-params='{"prefix":"sk-ant-...","provider":"Claude"}' autocomplete="off" spellcheck="false" />
+                  <button type="button" class="cc-key-visibility-toggle" data-cloud-key-toggle="claude" aria-pressed="false" title="แสดงคีย์ที่กำลังพิมพ์" data-i18n-title="developer.cloud.showKey" aria-label="แสดงหรือซ่อนคีย์ API ที่กำลังพิมพ์" data-i18n-aria-label="developer.cloud.toggleKey"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+                </div>
+                <dl class="cc-profile-meta" data-cloud-result="claude"></dl>
+                <label class="cc-field-label" for="cloud-model-claude" data-i18n="developer.cloud.model">โมเดลคลาวด์</label>
+                <select id="cloud-model-claude" class="cc-select cc-cloud-model-select" data-cloud-model-select="claude" disabled>
+                  <option value="" data-i18n="developer.cloud.none">ไม่ใช้</option>
+                </select>
+                <div class="cc-cloud-card-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" data-cloud-save-provider="claude" data-i18n="developer.cloud.save">บันทึกคีย์</button>
+                  <button class="cc-btn cc-btn-secondary" type="button" data-cloud-remove-provider="claude" disabled title="ยังไม่มีคีย์ที่บันทึกไว้" data-i18n-title="developer.cloud.removeTitleNoKey" data-i18n="developer.cloud.remove">ลบคีย์</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="developer-diagnostics" class="cc-info-panel cc-dev-section" aria-labelledby="developer-diagnostics-title">
+            <h3 id="developer-diagnostics-title" class="cc-dev-section-title" tabindex="-1" data-i18n="developer.diagnostics.title">ข้อมูลวินิจฉัย</h3>
+            <p class="cc-settings-note" data-i18n="developer.diagnostics.note">คัดลอกสถานะปัจจุบันของ Kotone เพื่อแนบไปกับรายงานปัญหา</p>
+            <div class="cc-run-actions">
+              <button id="btn-copy-diag" class="cc-btn cc-btn-secondary" type="button" data-i18n="developer.diagnostics.copy">คัดลอกข้อมูลวินิจฉัย</button>
+            </div>
+            <div id="diagnostics-error" class="cc-analysis-error hidden" role="alert"></div>
+            <h4 class="cc-dev-subtitle" data-i18n="developer.tech.title">สถานะ AI ในเครื่อง</h4>
+            <div class="cc-status-grid">
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.runtime">สถานะตัวรัน</span>
+                <span id="runtime-status" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.apiHealth">สถานะ API</span>
+                <span id="model-api-health" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.loadedModel">โมเดลที่โหลดอยู่ในตัวรัน</span>
+                <span id="model-name" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.setupTarget">โมเดลเป้าหมายของการตั้งค่า</span>
+                <span id="model-setup-selection" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.modelState">สถานะโมเดล</span>
+                <span id="model-state" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.context">ความยาวบริบทที่โหลด</span>
+                <span id="model-context" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.keepAlive">การคงการเชื่อมต่อ</span>
+                <span id="model-keepalive" class="cc-status-value">—</span>
+              </div>
+              <div class="cc-status-card">
+                <span class="cc-status-label" data-i18n="developer.tech.activeSource">แหล่ง AI ที่ใช้งาน</span>
+                <span id="active-ai-source" class="cc-status-value">—</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Add-game wizard: a full-window view that hides the rail and the pages while it is open -->
+    <section id="add-game-wizard" class="cc-wizard hidden" aria-labelledby="wizard-title">
+      <header class="cc-wizard-header">
+        <div class="cc-wizard-title-row">
+          <h2 id="wizard-title" class="cc-wizard-title" data-i18n="library.addGame">เพิ่มเกม</h2>
+          <button id="btn-wizard-close" class="cc-icon-btn" type="button" aria-label="ปิดตัวช่วย" data-i18n-aria-label="wizard.close" title="ปิดตัวช่วย" data-i18n-title="wizard.close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <ol id="wizard-steps" class="cc-wizard-steps" aria-label="ขั้นตอน" data-i18n-aria-label="wizard.stepsLabel"></ol>
+      </header>
+      <div class="cc-wizard-body">
+        <div id="wizard-companion" class="cc-companion cc-wizard-companion"></div>
+        <div class="cc-wizard-card">
+          <h3 id="wizard-step-title" class="cc-wizard-step-title" tabindex="-1"></h3>
+
+          <div id="wizard-step-choose" class="cc-wizard-step">
+            <p class="cc-wizard-text" data-i18n="wizard.choose.text">เลือกไฟล์ .exe ที่ใช้เปิดเกม หรือโฟลเดอร์ที่ติดตั้งเกมไว้</p>
+            <p class="cc-wizard-text" data-i18n="wizard.choose.supported">ตอนนี้แปลได้: เกม RPG Maker MV/MZ และ TyranoScript ที่เล่นแบบออฟไลน์</p>
+            <div class="cc-wizard-actions">
+              <button id="btn-wizard-choose-exe" class="cc-btn cc-btn-secondary" type="button" data-i18n="wizard.choose.exe">เลือกไฟล์ .exe ของเกม</button>
+              <button id="btn-wizard-choose-folder" class="cc-btn cc-btn-secondary" type="button" data-i18n="wizard.choose.folder">เลือกโฟลเดอร์เกม</button>
+            </div>
+            <div id="wizard-path-row" class="cc-game-path-row hidden">
+              <span data-i18n="wizard.choose.selected">เกมที่เลือก</span>
+              <code id="wizard-path" class="cc-game-path"></code>
+            </div>
+          </div>
+
+          <div id="wizard-step-check" class="cc-wizard-step hidden">
+            <div class="cc-game-path-row">
+              <span data-i18n="wizard.choose.selected">เกมที่เลือก</span>
+              <code id="wizard-check-path" class="cc-game-path"></code>
+            </div>
+            <p id="wizard-check-status" class="cc-progress-headline" aria-live="polite"></p>
+            <div id="wizard-check-progress" class="cc-progress-shell cc-progress-shell--indeterminate hidden" role="progressbar" aria-label="ความคืบหน้าการตรวจเกม" data-i18n-aria-label="wizard.check.progressLabel">
+              <div class="cc-progress-bar"></div>
+            </div>
+            <dl id="wizard-check-facts" class="cc-info-dl cc-wizard-facts hidden">
+              <dt data-i18n="wizard.check.game">ชื่อเกม</dt><dd id="wizard-check-name"></dd>
+              <dt data-i18n="wizard.check.engine">ระบบเกม</dt><dd id="wizard-check-engine"></dd>
+            </dl>
+            <p id="wizard-check-verdict" class="cc-progress-headline hidden"></p>
+            <div id="wizard-check-risks" class="hidden">
+              <p class="cc-wizard-text" data-i18n="wizard.check.risks">ส่วนที่พบ</p>
+              <ul id="wizard-check-risk-list" class="cc-detail-list"></ul>
+            </div>
+            <div class="cc-wizard-actions">
+              <button id="btn-wizard-cancel-check" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="wizard.check.cancel">ยกเลิกการตรวจ</button>
+              <button id="btn-wizard-retry-check" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="wizard.check.retry">ตรวจอีกครั้ง</button>
+              <button id="btn-wizard-open-existing" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="wizard.check.openExisting">เปิดเกมนี้</button>
+              <button id="btn-wizard-use-moved" class="cc-btn cc-btn-primary hidden" type="button" data-i18n="wizard.check.useMoved">ใช้ตำแหน่งใหม่นี้</button>
+            </div>
+          </div>
+
+          <div id="wizard-step-language" class="cc-wizard-step hidden">
+            <dl class="cc-info-dl cc-wizard-facts">
+              <dt data-i18n="wizard.check.game">ชื่อเกม</dt><dd id="wizard-language-game"></dd>
+              <dt data-i18n="correction.targetLanguage">ภาษาปลายทาง</dt><dd data-i18n="correction.thai">ไทย</dd>
+            </dl>
+            <p id="wizard-language-note" class="cc-wizard-text" data-i18n="wizard.language.saveNote">กด "เพิ่มในคลัง" แล้ว Kotone จะบันทึกเกมนี้ในคลังเกมและหาภาพปกให้</p>
+            <div id="wizard-cover-area" class="cc-wizard-cover-area hidden">
+              <div id="wizard-cover" class="cc-game-cover cc-wizard-cover"></div>
+              <div class="cc-wizard-cover-text">
+                <p id="wizard-cover-status" class="cc-wizard-text" aria-live="polite"></p>
+                <div class="cc-wizard-actions">
+                  <button id="btn-wizard-cover-choose" class="cc-btn cc-btn-secondary" type="button" data-i18n="wizard.cover.choose">เลือกภาพ</button>
+                  <button id="btn-wizard-cover-auto" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="gameCard.menuAutoCover">ใช้ภาพปกอัตโนมัติ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="wizard-step-characters" class="cc-wizard-step hidden">
+            <p class="cc-wizard-text" data-i18n="wizard.characters.text">ตรวจชื่อภาษาไทยและเพศของตัวละคร เพื่อให้คำแปลเรียกชื่อและใช้สรรพนามถูก ข้ามขั้นนี้แล้วกลับมาแก้ทีหลังที่หน้าเกมได้</p>
+            <div id="wizard-characters"></div>
+          </div>
+
+          <div id="wizard-step-ai" class="cc-wizard-step hidden">
+            <p class="cc-wizard-text" data-i18n="wizard.ai.text">เลือก AI ที่จะให้แปลเกม เปลี่ยนทีหลังได้ที่หน้า AI</p>
+            <div id="wizard-ai-engine"></div>
+            <dl id="wizard-ai-local" class="cc-info-dl cc-wizard-facts">
+              <dt data-i18n="wizard.ai.model">โมเดล</dt><dd id="wizard-ai-model"></dd>
+              <dt data-i18n="wizard.ai.state">สถานะ</dt><dd id="wizard-ai-state" aria-live="polite"></dd>
+            </dl>
+            <div class="cc-wizard-actions">
+              <button id="btn-wizard-ai-setup" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="gameCard.action.setupAi">ตั้งค่า AI</button>
+              <button id="btn-wizard-ai-check" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="wizard.ai.checkAgain">ตรวจอีกครั้ง</button>
+            </div>
+          </div>
+
+          <!-- Steps 6 and 7 share the Game page's translation progress view -->
+          <div id="wizard-step-run" class="cc-wizard-step hidden">
+            <p id="wizard-run-headline" class="cc-progress-headline" data-tone="muted"></p>
+            <div id="wizard-run-progress-shell" class="cc-progress-shell cc-run-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าการแปล" data-i18n-aria-label="run.progressLabel">
+              <div id="wizard-run-progress" class="cc-progress-bar"></div>
+            </div>
+            <p id="wizard-run-percent" class="cc-progress-percent hidden"></p>
+            <p id="wizard-run-phase" class="cc-run-step"></p>
+            <p id="wizard-run-announcer" class="cc-visually-hidden" aria-live="polite"></p>
+            <ol id="wizard-install-steps" class="cc-install-steps hidden" aria-label="ขั้นตอน" data-i18n-aria-label="install.steps"></ol>
+            <p id="wizard-install-note" class="cc-run-step hidden"></p>
+            <p id="wizard-run-error" class="cc-analysis-error hidden" role="alert"></p>
+            <p id="wizard-tray-note" class="cc-settings-note hidden"></p>
+          </div>
+
+          <p id="wizard-error" class="cc-analysis-error hidden" role="alert"></p>
+          <p id="wizard-primary-reason" class="cc-run-step hidden"></p>
+          <div class="cc-wizard-footer">
+            <button id="btn-wizard-back" class="cc-btn cc-btn-secondary" type="button" data-i18n="wizard.back">ย้อนกลับ</button>
+            <button id="btn-wizard-skip" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="wizard.characters.skip">ข้ามขั้นนี้</button>
+            <button id="btn-wizard-translate-rest" class="cc-btn cc-btn-secondary hidden" type="button" disabled></button>
+            <button id="btn-wizard-finish" class="cc-btn cc-btn-secondary hidden" type="button" data-i18n="wizard.finish">เสร็จสิ้น</button>
+            <button id="btn-wizard-next" class="cc-btn cc-btn-primary" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="licenses-dialog" class="cc-dialog" aria-labelledby="licenses-dialog-title">
+      <h3 id="licenses-dialog-title" data-i18n="licenses.title">สัญญาอนุญาตของซอฟต์แวร์ที่ใช้</h3>
+      <pre id="licenses-text" class="cc-licenses-text"></pre>
+      <div id="licenses-error" class="cc-analysis-error hidden" role="alert"></div>
+      <div class="cc-dialog-actions">
+        <button id="btn-close-licenses" class="cc-btn cc-btn-secondary" type="button" data-i18n="licenses.close">ปิด</button>
+      </div>
+    </dialog>
+    <dialog id="colab-dialog" class="cc-dialog" aria-labelledby="colab-title">
+      <h3 id="colab-title">แปลด้วย Google Colab</h3>
+      <ol class="cc-colab-steps">
+        <li>
+          <strong data-i18n="colab.step1">สร้างไฟล์งานแล้วเปิด Google Colab</strong>
+          <button id="btn-colab-create" class="cc-btn cc-btn-primary" type="button" data-i18n="colab.create">สร้างไฟล์และเปิด Colab</button>
+          <p id="colab-file" class="cc-settings-note hidden" role="status"></p>
+        </li>
+        <li>
+          <strong data-i18n="colab.step2">วางไฟล์ใน Colab แล้วกดรัน</strong>
+          <p class="cc-settings-note" data-i18n="colab.step2Text"></p>
+        </li>
+        <li>
+          <strong data-i18n="colab.step3">รอคำแปลกลับมาที่ Kotone</strong>
+          <p class="cc-settings-note" data-i18n="colab.step3Text"></p>
+          <button id="btn-colab-import" class="cc-btn cc-btn-secondary" type="button" data-i18n="colab.import">เลือกไฟล์คำแปลเอง</button>
+        </li>
+      </ol>
+      <p id="colab-error" class="cc-analysis-error hidden" role="alert"></p>
+      <div class="cc-dialog-actions">
+        <button id="btn-colab-close" class="cc-btn cc-btn-secondary" type="button" data-i18n="colab.close">ปิด</button>
+      </div>
+    </dialog>
+    <dialog id="kotone-dialogue" class="cc-kotone-dialogue" aria-labelledby="kotone-dialogue-name" aria-describedby="kotone-dialogue-message">
+      <div class="cc-kotone-dialogue-box">
+        <p id="kotone-dialogue-name" class="cc-kotone-nameplate" data-i18n="kotone.name">Kotone</p>
+        <p id="kotone-dialogue-message" class="cc-kotone-dialogue-message"></p>
+        <div id="kotone-dialogue-choices" class="cc-kotone-dialogue-choices"></div>
+      </div>
+    </dialog>
+    <div id="toast-region" class="cc-toast-region" role="status" aria-live="polite"></div>
+  </body>
+</html>
